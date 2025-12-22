@@ -1,6 +1,6 @@
 ARG SVTOPO_VERSION=v0.3.0
 
-FROM alpine/git:v2.49.1 AS source
+FROM alpine/git:2.52.0 AS source
 ARG SVTOPO_VERSION
 WORKDIR /
 RUN git clone --depth 1 --branch $SVTOPO_VERSION https://github.com/PacificBiosciences/SVTopo.git
