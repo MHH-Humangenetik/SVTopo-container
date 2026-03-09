@@ -5,7 +5,7 @@ ARG SVTOPO_VERSION
 WORKDIR /
 RUN git clone --depth 1 --branch $SVTOPO_VERSION https://github.com/PacificBiosciences/SVTopo.git
 
-FROM rust:1.91.1-alpine3.22 AS rust-builder
+FROM rust:1.94.0-alpine3.22 AS rust-builder
 RUN apk add --no-cache build-base clang-dev
 ENV RUSTFLAGS="-C target-feature=-crt-static"
 COPY --from=source /SVTopo /SVTopo
